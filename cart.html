@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Food Delivery – Cart</title>
+<title>Cart</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f6f6f6;margin:0;}
 header{background:#ff5722;color:#fff;padding:1rem;text-align:center;}
@@ -24,26 +24,26 @@ button:hover{background:#e64a19;}
 <script>
 function loadCart(){
   const cart = JSON.parse(localStorage.getItem('cart')||'[]');
-  const container=document.getElementById('cartItems');
+  const container = document.getElementById('cartItems');
   container.innerHTML='';
-  let total=0;
+  let total = 0;
   cart.forEach((item,index)=>{
     total += item.price;
-    const div=document.createElement('div');
+    const div = document.createElement('div');
     div.className='item';
     div.innerHTML=`
-      <span>${item.name} – ₹${item.price}</span>
+      <span>${item.name} - ₹${item.price}</span>
       <button onclick="removeItem(${index})">Remove</button>
     `;
     container.appendChild(div);
   });
-  document.getElementById('totalPrice').textContent='Total: ₹'+total;
+  document.getElementById('totalPrice').textContent = 'Total: ₹'+total;
 }
 
 function removeItem(index){
   let cart = JSON.parse(localStorage.getItem('cart')||'[]');
   cart.splice(index,1);
-  localStorage.setItem('cart', JSON.stringify(cart));
+  localStorage.setItem('cart',JSON.stringify(cart));
   loadCart();
 }
 
